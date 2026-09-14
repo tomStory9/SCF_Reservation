@@ -37,7 +37,7 @@ ui:
     select_for_equipment: 'ゾーンと時間枠を選択すると、利用可能な機材が表示されます。'
     equipment_total: '機材合計：'
     grand_total: '総合計：'
-    terms_consent_before: '私は以下に同意します：'
+    terms_consent_before: '私は利用規約に同意します：'
     terms_link: '利用規約'
     terms_consent_after: ''
     submit: 'この時間枠を予約'
