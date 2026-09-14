@@ -12,7 +12,7 @@ ui:
     stay_help: 'カレンダーでチェックイン日とチェックアウト日を選択してください。'
     no_selection: '日付が選択されていません。'
     total: '宿泊料金合計：'
-    terms_consent_before: '私は'
+    terms_consent_before: '私は利用規約に同意します：'
     terms_link: '利用規約'
     terms_consent_after: ''
     submit: '予約を確定'
