@@ -4,7 +4,8 @@ account:
         title: 'Tableau de bord'
         booking_list: 'Liste des réservations'
         booking_list_subtitle: 'Consultez et gérez toutes vos réservations'
-
+        location_filter_label: "Lieu"
+        location_all: "Tous les lieux"
         # Navigation
         skip_to_content: 'Aller au contenu principal'
         book_now: 'Réserver maintenant'

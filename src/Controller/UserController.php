@@ -8,6 +8,7 @@ use App\Form\ChangePasswordFormType;
 use App\Form\UserFormType;
 use App\Repository\BookingRepository;
 use App\Repository\UserRepository;
+use App\Repository\ZoneRepository;
 use App\Security\EmailVerifier;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
@@ -30,6 +31,7 @@ final class UserController extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly EmailVerifier $emailVerifier,
         private readonly TranslatorInterface $translator,
+        private readonly ZoneRepository $zoneRepository
     ) {
     }
 
@@ -45,6 +47,8 @@ final class UserController extends AbstractController
         $scope = \in_array($scope, ['upcoming', 'past', 'all'], true) ? $scope : 'upcoming';
         $page = max(1, $request->query->getInt('page', 1));
         $now = new \DateTimeImmutable('now', new \DateTimeZone('Asia/Tokyo'));
+        $ZoneId = $request->query->getInt('zone', 0);
+        $zone = $this->zoneRepository->findAll();
         $pagination = $this->bookingRepository->paginateForUser(
             $user,
             $page,
@@ -52,6 +56,7 @@ final class UserController extends AbstractController
             $status,
             $scope,
             $now,
+            $ZoneId
         );
 
         return $this->render('user/index.html.twig', [
@@ -59,9 +64,11 @@ final class UserController extends AbstractController
             'bookings' => $pagination['items'],
             'pagination' => $pagination,
             'summary' => $this->bookingRepository->getUserDashboardSummary($user, $now),
+            'zones' => $zone,
             'filters' => [
                 'status' => $status?->value ?? '',
                 'scope' => $scope,
+                'zone' => $ZoneId,
             ],
         ]);
     }

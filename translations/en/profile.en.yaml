@@ -1,5 +1,7 @@
 account:
     dashboard:
+        location_filter_label: "Location"
+        location_all: "All locations"
         title: 'Dashboard'
         booking_list: 'Booking List'
         booking_list_subtitle: 'View and manage all your bookings'

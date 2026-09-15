@@ -117,6 +117,7 @@ class BookingRepository extends ServiceEntityRepository
         ?BookingStatus $status,
         string $scope,
         \DateTimeImmutable $now,
+        int $zoneId = 0,
     ): array {
         $queryBuilder = $this->createQueryBuilder('booking')
             ->addSelect('zone', 'facility')
@@ -125,40 +126,94 @@ class BookingRepository extends ServiceEntityRepository
             ->andWhere('booking.userBooking = :user')
             ->setParameter('user', $user);
 
+        /*
+     * Filtre par statut
+     */
         if (null !== $status) {
             $queryBuilder
                 ->andWhere('booking.bookingStatus = :status')
                 ->setParameter('status', $status);
         }
 
+        /*
+     * Filtre par zone
+     */
+        if ($zoneId > 0) {
+            $queryBuilder
+                ->andWhere('zone.id = :zoneId')
+                ->setParameter('zoneId', $zoneId);
+        }
+
+        /*
+     * Filtre par période
+     */
         if ('upcoming' === $scope) {
             $queryBuilder
                 ->andWhere('booking.endDate >= :now')
                 ->andWhere('booking.bookingStatus != :declinedStatus')
-                ->setParameter('now', $now, Types::DATETIME_IMMUTABLE)
-                ->setParameter('declinedStatus', BookingStatus::DECLINED)
+                ->setParameter(
+                    'now',
+                    $now,
+                    Types::DATETIME_IMMUTABLE
+                )
+                ->setParameter(
+                    'declinedStatus',
+                    BookingStatus::DECLINED
+                )
                 ->orderBy('booking.startDate', 'ASC');
         } elseif ('past' === $scope) {
             $queryBuilder
                 ->andWhere('booking.endDate < :now')
-                ->setParameter('now', $now, Types::DATETIME_IMMUTABLE)
+                ->setParameter(
+                    'now',
+                    $now,
+                    Types::DATETIME_IMMUTABLE
+                )
                 ->orderBy('booking.startDate', 'DESC');
         } else {
-            $queryBuilder->orderBy('booking.startDate', 'DESC');
+            $queryBuilder
+                ->orderBy('booking.startDate', 'DESC');
         }
 
-        $total = count(new Paginator($queryBuilder, true));
-        $pages = max(1, (int) ceil($total / $perPage));
-        $page = min(max(1, $requestedPage), $pages);
+        /*
+     * Nombre total de résultats
+     */
+        $paginator = new Paginator(
+            $queryBuilder,
+            true
+        );
 
+        $total = count($paginator);
+
+        /*
+     * Calcul de la pagination
+     */
+        $pages = max(
+            1,
+            (int) ceil($total / $perPage)
+        );
+
+        $page = min(
+            max(1, $requestedPage),
+            $pages
+        );
+
+        /*
+     * Résultats de la page courante
+     */
         $queryBuilder
             ->setFirstResult(($page - 1) * $perPage)
             ->setMaxResults($perPage);
 
-        $paginator = new Paginator($queryBuilder, true);
+        $paginator = new Paginator(
+            $queryBuilder,
+            true
+        );
 
         return [
-            'items' => array_values(iterator_to_array($paginator->getIterator())),
+            'items' => array_values(
+                iterator_to_array($paginator->getIterator())
+            ),
             'page' => $page,
             'pages' => $pages,
             'total' => $total,

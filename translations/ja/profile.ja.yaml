@@ -1,5 +1,7 @@
 account:
     dashboard:
+        location_filter_label: "場所"
+        location_all: "すべての場所"
         title: 'ダッシュボード'
         booking_list: '予約一覧'
         booking_list_subtitle: 'すべての予約を確認・管理する'
