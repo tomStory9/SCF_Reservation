@@ -4,178 +4,348 @@
 {% trans_default_domain 'roomReservation' %}
 
 {% block title %}
-	{{ 'page.title'|trans }}
+    {{ 'page.title'|trans }}
 {% endblock %}
 
 {% block stylesheets %}
-	{{ parent() }}
-	{{ encore_entry_link_tags('room_reservation') }}
+    {{ parent() }}
+    {{ encore_entry_link_tags('room_reservation') }}
 {% endblock %}
 
 {% block body %}
-	 <script id="room-booking-config" type="application/json">
-	        {{ {
-	            locale: app.request.locale,
-	            blockedPeriods: blockedPeriods|default([]),
-	            minDays: minDays,
-	            texts: {
-	                noSelection: 'js.no_selection'|trans,
-	                room: 'js.room'|trans,
-	                arrival: 'js.arrival'|trans,
-	                departure: 'js.departure'|trans,
-	                duration: 'js.duration'|trans,
-	                nights: 'js.nights'|trans,
-	                warningTitle: 'js.warning_title'|trans,
-	                selectDates: 'js.select_dates'|trans,
-	                loading: 'js.loading'|trans,
-	                errorTitle: 'js.error_title'|trans,
-	                bookingError: 'js.booking_error'|trans,
-	                acceptTerms: 'js.accept_terms'|trans,
-	                networkErrorTitle: 'js.network_error_title'|trans,
-	                networkError: 'js.network_error'|trans,
-	                submit: 'js.submit'|trans,
-	                blockedPeriod: 'js.blocked_period'|trans,
-	                reserve: 'js.reserve'|trans,
-	            }
-	        }|json_encode(constant('JSON_UNESCAPED_UNICODE'))|raw }}
-	    </script>
+    <script id="room-booking-config" type="application/json">
+        {{
+            {
+                locale: app.request.locale,
+                blockedPeriods: blockedPeriods|default([]),
+                minDays: minDays,
+                texts: {
+                    noSelection: 'js.no_selection'|trans,
+                    room: 'js.room'|trans,
+                    arrival: 'js.arrival'|trans,
+                    departure: 'js.departure'|trans,
+                    duration: 'js.duration'|trans,
+                    nights: 'js.nights'|trans,
+                    warningTitle: 'js.warning_title'|trans,
+                    selectDates: 'js.select_dates'|trans,
+                    loading: 'js.loading'|trans,
+                    errorTitle: 'js.error_title'|trans,
+                    bookingError: 'js.booking_error'|trans,
+                    acceptTerms: 'js.accept_terms'|trans,
+                    networkErrorTitle: 'js.network_error_title'|trans,
+                    networkError: 'js.network_error'|trans,
+                    submit: 'js.submit'|trans,
+                    blockedPeriod: 'js.blocked_period'|trans,
+                    reserve: 'js.reserve'|trans
+                }
+            }|json_encode(constant('JSON_UNESCAPED_UNICODE'))|raw
+        }}
+    </script>
 
-	<div class="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900">
-		{% include 'user/_partials/_navbar.html.twig' %}
+    <div class="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900">
+        {% include 'user/_partials/_navbar.html.twig' %}
 
-		<div class="mx-auto w-full max-w-[1850px] px-4 py-5 sm:px-6 lg:px-10 xl:px-12">
-			<div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_700px]">
+        <div class="mx-auto w-full max-w-[1850px] px-3 py-4 sm:px-6 sm:py-5 lg:px-8 xl:px-10 2xl:px-12">
 
-				<section class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:p-7">
-					<div class="mb-5">
-						<p class="text-xs font-semibold uppercase tracking-[0.2em] text-state">{{ 'ui.planning'|trans }}</p>
-						<h2 class="text-xl font-semibold text-secondary">{{ 'ui.calendar_title'|trans }}</h2>
-					</div>
+            {#
+                En dessous de 1280 px, le calendrier est au-dessus et le panneau
+                chambres/réservation est en dessous. À partir de 1280 px,
+                le panneau reprend sa position à droite, avec 700 px de largeur.
+            #}
+            <div class="grid grid-cols-1 items-start gap-4 min-[1280px]:grid-cols-[minmax(0,1fr)_700px] min-[1280px]:gap-6">
 
-					<div id="calendar-holder" class="
-							        reservation-calendar
-							        w-full
-							        max-w-full
-							        overflow-hidden
-							        text-[9px]
-							        sm:max-w-[940px]
-							        sm:text-sm
-						
-							        [&_.fc]:text-[9px]
-							        sm:[&_.fc]:text-sm
-						
-							        [&_.fc-toolbar]:gap-1
-							        [&_.fc-toolbar]:flex-wrap
-							        sm:[&_.fc-toolbar]:gap-2
-							        sm:[&_.fc-toolbar]:flex-nowrap
-						
-							        [&_.fc-toolbar-title]:text-[11px]
-							        [&_.fc-toolbar-title]:leading-tight
-							        sm:[&_.fc-toolbar-title]:text-lg
-						
-							        [&_.fc-button]:px-1.5
-							        [&_.fc-button]:py-1
-							        [&_.fc-button]:text-[8px]
-							        [&_.fc-button]:leading-none
-							        sm:[&_.fc-button]:px-3
-							        sm:[&_.fc-button]:py-1.5
-							        sm:[&_.fc-button]:text-sm
-						
-							        [&_.fc-col-header-cell]:p-0
-							        [&_.fc-col-header-cell]:text-[8px]
-							        [&_.fc-col-header-cell]:leading-none
-							        sm:[&_.fc-col-header-cell]:text-sm
-						
-							        [&_.fc-col-header-cell-cushion]:px-px
-							        [&_.fc-col-header-cell-cushion]:py-1
-							        [&_.fc-col-header-cell-cushion]:text-[8px]
-							        [&_.fc-col-header-cell-cushion]:leading-none
-							        [&_.fc-col-header-cell-cushion]:whitespace-nowrap
-							        sm:[&_.fc-col-header-cell-cushion]:px-1
-							        sm:[&_.fc-col-header-cell-cushion]:py-2
-							        sm:[&_.fc-col-header-cell-cushion]:text-sm
-						
-							        [&_.fc-daygrid-day]:min-h-[1.75rem]
-							        sm:[&_.fc-daygrid-day]:min-h-[3rem]
-						
-							        [&_.fc-daygrid-day-frame]:min-h-[1.75rem]
-							        sm:[&_.fc-daygrid-day-frame]:min-h-[3rem]
-						
-							        [&_.fc-daygrid-day-number]:px-1
-							        [&_.fc-daygrid-day-number]:py-0.5
-							        [&_.fc-daygrid-day-number]:text-[9px]
-							        [&_.fc-daygrid-day-number]:leading-none
-							        sm:[&_.fc-daygrid-day-number]:px-2
-							        sm:[&_.fc-daygrid-day-number]:py-1
-							        sm:[&_.fc-daygrid-day-number]:text-sm
-						
-							        [&_.fc-daygrid-event]:mx-px
-							        [&_.fc-daygrid-event]:text-[7px]
-							        [&_.fc-daygrid-event]:leading-none
-							        sm:[&_.fc-daygrid-event]:text-xs
-						
-							        [&_.fc-event-title]:text-[7px]
-							        [&_.fc-event-time]:text-[7px]
-							        sm:[&_.fc-event-title]:text-xs
-							        sm:[&_.fc-event-time]:text-xs
-						
-							        [&_.fc-daygrid-more-link]:text-[7px]
-							        sm:[&_.fc-daygrid-more-link]:text-xs
-							    "></div>
+                {# ==================== CALENDRIER ==================== #}
+                <section class="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:rounded-3xl sm:p-5 lg:p-6">
+                    <div class="mb-3 sm:mb-5">
+                        <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-state sm:text-xs">
+                            {{ 'ui.planning'|trans }}
+                        </p>
 
-				</section>
+                        <h2 class="text-base font-semibold text-secondary sm:text-xl">
+                            {{ 'ui.calendar_title'|trans }}
+                        </h2>
+                    </div>
 
-				<aside class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:p-7">
+                    <div class="min-w-0">
+                        <div
+                            id="calendar-holder"
+                            class="
+                                reservation-calendar
+                                w-full
+                                min-w-0
+                                max-w-full
+                                overflow-x-auto
+                                overflow-y-hidden
+                                pb-1
 
-					<div class="border-b border-slate-200">
-						<nav class="-mb-px flex flex-wrap w-full justify-evenly gap-2 sm:gap-3" aria-label="{{ 'ui.rooms'|trans }}">
-							{% for room in rooms %}
-								{% set isActive = loop.first %}
-								<button type="button" class="room-tab rounded-t-xl border px-5 py-3 text-sm font-semibold transition {{ isActive ? 'is-active border-b-0 border-slate-200 bg-white text-primary' : 'border-transparent text-slate-500 hover:text-secondary' }}" data-room-id="{{ room.id }}" data-room-name="{{ room.name }}" data-room-pricing="{{ room.pricing|json_encode|e('html_attr') }}" aria-selected="{{ isActive ? 'true' : 'false' }}">
-									{{ room.name }}
-								</button>
-							{% endfor %}
-						</nav>
-					</div>
+                                [&_.fc]:w-full
+                                [&_.fc]:min-w-0
+                                [&_.fc]:max-w-none
+                                [&_.fc]:text-[9px]
+                                sm:[&_.fc]:text-sm
 
-					<div class="rounded-b-2xl border border-t-0 border-slate-200 bg-white p-6">
-						<div class="min-h-[360px] flex flex-col">
-							<p class="text-base font-semibold text-secondary">{{ 'ui.stay_title'|trans }}</p>
-							<p class="mt-2 text-sm text-state">{{ 'ui.stay_help'|trans }}</p>
+                                [&_.fc-view-harness]:min-w-[680px]
+                                sm:[&_.fc-view-harness]:min-w-[760px]
+                                min-[1280px]:[&_.fc-view-harness]:min-w-0
 
-							<div id="selection-preview" class="mt-5 text-sm leading-6 text-state">
-								{{ 'ui.no_selection'|trans }}
-							</div>
+                                [&_.fc-scrollgrid]:w-full
+                                [&_.fc-scrollgrid]:table-fixed
 
-							<div id="price-container" class="hidden mt-4 pt-4 border-t border-slate-200">
-								<p class="text-sm text-state flex justify-between items-center">
-									<span class="font-semibold text-secondary">{{ 'ui.total'|trans }}</span>
-									<span id="price-display" class="text-2xl font-bold text-primary">0 ¥</span>
-								</p>
-							</div>
+                                [&_.fc-scrollgrid-section-header>th]:min-w-0
+                                [&_.fc-scrollgrid-section-body>td]:min-w-0
 
-							<div class="mt-auto pt-6">
-								<div class="mb-4 flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
-									<input id="terms-consent" type="checkbox" required aria-required="true" class="mt-1 h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary">
-									<label for="terms-consent" class="text-sm leading-6 text-state">
-										{{ 'ui.terms_consent_before'|trans }}<a href="{{ path('app_terms') }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary underline hover:text-secondary">{{ 'ui.terms_link'|trans }}</a>
-										{{ 'ui.terms_consent_after'|trans }}
-										<span aria-hidden="true" class="text-red-600">*</span>
-									</label>
-								</div>
-								<button id="submit_booking" class="w-full rounded-xl bg-secondary py-3 font-semibold text-white transition duration-200 hover:bg-secondary/90 hover:shadow-lg disabled:opacity-50">
-									{{ 'ui.submit'|trans }}
-								</button>
-							</div>
-						</div>
-					</div>
-				</aside>
-			</div>
-		</div>
-	</div>
+                                [&_.fc-header-toolbar]:mb-3
+                                sm:[&_.fc-header-toolbar]:mb-5
+
+                                [&_.fc-toolbar]:grid
+                                [&_.fc-toolbar]:grid-cols-[auto_minmax(0,1fr)_auto]
+                                [&_.fc-toolbar]:items-center
+                                [&_.fc-toolbar]:gap-2
+
+                                max-sm:[&_.fc-toolbar]:grid-cols-1
+                                max-sm:[&_.fc-toolbar]:justify-items-center
+                                max-sm:[&_.fc-toolbar]:gap-2
+
+                                [&_.fc-toolbar-chunk]:min-w-0
+
+                                [&_.fc-toolbar-chunk:first-child]:flex
+                                [&_.fc-toolbar-chunk:first-child]:items-center
+                                [&_.fc-toolbar-chunk:first-child]:gap-1
+                                [&_.fc-toolbar-chunk:first-child]:justify-self-start
+
+                                [&_.fc-toolbar-chunk:nth-child(2)]:min-w-0
+                                [&_.fc-toolbar-chunk:nth-child(2)]:justify-self-center
+
+                                [&_.fc-toolbar-chunk:last-child]:flex
+                                [&_.fc-toolbar-chunk:last-child]:items-center
+                                [&_.fc-toolbar-chunk:last-child]:gap-1
+                                [&_.fc-toolbar-chunk:last-child]:justify-self-end
+
+                                max-sm:[&_.fc-toolbar-chunk:first-child]:order-2
+                                max-sm:[&_.fc-toolbar-chunk:nth-child(2)]:order-1
+                                max-sm:[&_.fc-toolbar-chunk:last-child]:order-3
+
+                                [&_.fc-toolbar-title]:block
+                                [&_.fc-toolbar-title]:max-w-full
+                                [&_.fc-toolbar-title]:overflow-hidden
+                                [&_.fc-toolbar-title]:text-center
+                                [&_.fc-toolbar-title]:text-ellipsis
+                                [&_.fc-toolbar-title]:whitespace-normal
+                                [&_.fc-toolbar-title]:text-[11px]
+                                [&_.fc-toolbar-title]:font-semibold
+                                [&_.fc-toolbar-title]:leading-tight
+                                sm:[&_.fc-toolbar-title]:text-lg
+
+                                [&_.fc-button-group]:flex
+                                [&_.fc-button-group]:items-center
+                                [&_.fc-button-group]:gap-1
+
+                                [&_.fc-button]:inline-flex
+                                [&_.fc-button]:h-8
+                                [&_.fc-button]:items-center
+                                [&_.fc-button]:justify-center
+                                [&_.fc-button]:rounded-md
+                                [&_.fc-button]:border-0
+                                [&_.fc-button]:px-2
+                                [&_.fc-button]:py-1
+                                [&_.fc-button]:text-[9px]
+                                [&_.fc-button]:font-semibold
+                                [&_.fc-button]:leading-none
+                                [&_.fc-button]:shadow-none
+                                [&_.fc-button]:transition
+                                sm:[&_.fc-button]:h-9
+                                sm:[&_.fc-button]:px-3
+                                sm:[&_.fc-button]:text-sm
+
+                                [&_.fc-prev-button]:w-8
+                                [&_.fc-next-button]:w-8
+                                [&_.fc-prev-button]:px-0
+                                [&_.fc-next-button]:px-0
+                                sm:[&_.fc-prev-button]:w-9
+                                sm:[&_.fc-next-button]:w-9
+
+                                [&_.fc-today-button]:px-2
+                                [&_.fc-today-button]:text-[9px]
+                                sm:[&_.fc-today-button]:px-3
+                                sm:[&_.fc-today-button]:text-sm
+
+                                [&_.fc-col-header]:w-full
+                                [&_.fc-col-header-cell]:min-w-0
+                                [&_.fc-col-header-cell]:overflow-hidden
+                                [&_.fc-col-header-cell]:p-0
+                                [&_.fc-col-header-cell]:align-middle
+                                [&_.fc-col-header-cell]:text-center
+                                [&_.fc-col-header-cell]:text-[8px]
+                                [&_.fc-col-header-cell]:leading-tight
+                                sm:[&_.fc-col-header-cell]:text-sm
+
+                                [&_.fc-col-header-cell-cushion]:block
+                                [&_.fc-col-header-cell-cushion]:w-full
+                                [&_.fc-col-header-cell-cushion]:min-w-0
+                                [&_.fc-col-header-cell-cushion]:overflow-hidden
+                                [&_.fc-col-header-cell-cushion]:px-0.5
+                                [&_.fc-col-header-cell-cushion]:py-1.5
+                                [&_.fc-col-header-cell-cushion]:text-center
+                                [&_.fc-col-header-cell-cushion]:text-[8px]
+                                [&_.fc-col-header-cell-cushion]:font-semibold
+                                [&_.fc-col-header-cell-cushion]:leading-tight
+                                [&_.fc-col-header-cell-cushion]:whitespace-normal
+                                [&_.fc-col-header-cell-cushion]:break-all
+                                sm:[&_.fc-col-header-cell-cushion]:px-1
+                                sm:[&_.fc-col-header-cell-cushion]:py-2
+                                sm:[&_.fc-col-header-cell-cushion]:text-sm
+
+                                [&_.fc-daygrid-day]:min-w-0
+                                [&_.fc-daygrid-day]:min-h-[2.25rem]
+                                [&_.fc-daygrid-day]:overflow-hidden
+                                sm:[&_.fc-daygrid-day]:min-h-[3.5rem]
+
+                                [&_.fc-daygrid-day-frame]:min-w-0
+                                [&_.fc-daygrid-day-frame]:min-h-[2.25rem]
+                                [&_.fc-daygrid-day-frame]:overflow-hidden
+                                sm:[&_.fc-daygrid-day-frame]:min-h-[3.5rem]
+
+                                [&_.fc-daygrid-day-number]:block
+                                [&_.fc-daygrid-day-number]:max-w-full
+                                [&_.fc-daygrid-day-number]:overflow-hidden
+                                [&_.fc-daygrid-day-number]:px-1
+                                [&_.fc-daygrid-day-number]:py-1
+                                [&_.fc-daygrid-day-number]:text-[9px]
+                                [&_.fc-daygrid-day-number]:leading-tight
+                                [&_.fc-daygrid-day-number]:whitespace-normal
+                                [&_.fc-daygrid-day-number]:break-all
+                                sm:[&_.fc-daygrid-day-number]:px-2
+                                sm:[&_.fc-daygrid-day-number]:py-1.5
+                                sm:[&_.fc-daygrid-day-number]:text-sm
+
+                                [&_.fc-daygrid-event]:mx-px
+                                [&_.fc-daygrid-event]:max-w-full
+                                [&_.fc-daygrid-event]:overflow-hidden
+                                [&_.fc-daygrid-event]:rounded
+                                [&_.fc-daygrid-event]:text-[8px]
+                                [&_.fc-daygrid-event]:leading-tight
+                                sm:[&_.fc-daygrid-event]:text-xs
+
+                                [&_.fc-event-main]:min-w-0
+                                [&_.fc-event-main]:overflow-hidden
+
+                                [&_.fc-event-time]:block
+                                [&_.fc-event-time]:overflow-hidden
+                                [&_.fc-event-time]:text-ellipsis
+                                [&_.fc-event-time]:whitespace-nowrap
+                                [&_.fc-event-time]:text-[8px]
+                                sm:[&_.fc-event-time]:text-xs
+
+                                [&_.fc-event-title-container]:min-w-0
+                                [&_.fc-event-title]:block
+                                [&_.fc-event-title]:max-w-full
+                                [&_.fc-event-title]:overflow-hidden
+                                [&_.fc-event-title]:text-ellipsis
+                                [&_.fc-event-title]:whitespace-nowrap
+                                [&_.fc-event-title]:text-[8px]
+                                sm:[&_.fc-event-title]:text-xs
+
+                                [&_.fc-daygrid-more-link]:max-w-full
+                                [&_.fc-daygrid-more-link]:overflow-hidden
+                                [&_.fc-daygrid-more-link]:text-ellipsis
+                                [&_.fc-daygrid-more-link]:whitespace-nowrap
+                                [&_.fc-daygrid-more-link]:text-[8px]
+                                sm:[&_.fc-daygrid-more-link]:text-xs
+                            "
+                        ></div>
+                    </div>
+                </section>
+
+                {# ==================== RÉSERVATION ==================== #}
+                <aside class="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:rounded-3xl sm:p-5 lg:p-6">
+
+                    <div class="border-b border-slate-200">
+                        <nav class="-mb-px flex w-full flex-wrap justify-center gap-1 sm:justify-evenly sm:gap-2" aria-label="{{ 'ui.rooms'|trans }}">
+                            {% for room in rooms %}
+                                {% set isActive = loop.first %}
+
+                                <button
+                                    type="button"
+                                    class="room-tab rounded-t-lg border px-3 py-2 text-xs font-semibold transition sm:rounded-t-xl sm:px-5 sm:py-3 sm:text-sm {{ isActive ? 'is-active border-b-0 border-slate-200 bg-white text-primary' : 'border-transparent text-slate-500 hover:text-secondary' }}"
+                                    data-room-id="{{ room.id }}"
+                                    data-room-name="{{ room.name }}"
+                                    data-room-pricing="{{ room.pricing|json_encode|e('html_attr') }}"
+                                    aria-selected="{{ isActive ? 'true' : 'false' }}"
+                                >
+                                    {{ room.name }}
+                                </button>
+                            {% endfor %}
+                        </nav>
+                    </div>
+
+                    <div class="flex flex-1 flex-col rounded-b-xl border border-t-0 border-slate-200 bg-white p-3 sm:rounded-b-2xl sm:p-6">
+                        <div class="flex min-h-[300px] flex-1 flex-col sm:min-h-[360px]">
+                            <p class="text-sm font-semibold text-secondary sm:text-base">
+                                {{ 'ui.stay_title'|trans }}
+                            </p>
+
+                            <p class="mt-1 text-xs text-state sm:mt-2 sm:text-sm">
+                                {{ 'ui.stay_help'|trans }}
+                            </p>
+
+                            <div id="selection-preview" class="mt-4 text-xs leading-5 text-state sm:mt-5 sm:text-sm sm:leading-6">
+                                {{ 'ui.no_selection'|trans }}
+                            </div>
+
+                            <div id="price-container" class="mt-4 hidden border-t border-slate-200 pt-3 sm:pt-4">
+                                <p class="flex items-center justify-between gap-3 text-xs text-state sm:text-sm">
+                                    <span class="font-semibold text-secondary">
+                                        {{ 'ui.total'|trans }}
+                                    </span>
+
+                                    <span id="price-display" class="shrink-0 text-xl font-bold text-primary sm:text-2xl">
+                                        0 ¥
+                                    </span>
+                                </p>
+                            </div>
+
+                            <div class="mt-auto pt-5 sm:pt-6">
+                                <div class="mb-3 flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 sm:mb-4 sm:gap-3 sm:rounded-xl sm:p-4">
+                                    <input
+                                        id="terms-consent"
+                                        type="checkbox"
+                                        required
+                                        aria-required="true"
+                                        class="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-slate-300 text-primary focus:ring-primary sm:mt-1 sm:h-4 sm:w-4"
+                                    >
+
+                                    <label for="terms-consent" class="text-xs leading-5 text-state sm:text-sm sm:leading-6">
+                                        {{ 'ui.terms_consent_before'|trans }}
+                                        <a
+                                            href="{{ path('app_terms') }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="font-semibold text-primary underline hover:text-secondary"
+                                        >
+                                            {{ 'ui.terms_link'|trans }}
+                                        </a>
+                                        {{ 'ui.terms_consent_after'|trans }}
+                                        <span aria-hidden="true" class="text-red-600">*</span>
+                                    </label>
+                                </div>
+
+                                <button
+                                    id="submit_booking"
+                                    type="button"
+                                    class="w-full rounded-lg bg-secondary py-2 text-xs font-semibold text-white transition duration-200 hover:bg-secondary/90 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 sm:rounded-xl sm:py-3 sm:text-sm"
+                                >
+                                    {{ 'ui.submit'|trans }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
 {% endblock %}
 
 {% block javascripts %}
-	{{ parent() }}
-	{{ encore_entry_script_tags('room_reservation') }}
+    {{ parent() }}
+    {{ encore_entry_script_tags('room_reservation') }}
 {% endblock %}
