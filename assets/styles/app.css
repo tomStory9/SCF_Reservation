@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @source not "../../public";
 
+label.required::after {
+    content: " *";
+    color: #ef4444;
+    font-weight: 700;
+}
 body {
     background-color: lightgray;
 }
