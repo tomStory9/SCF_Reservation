@@ -6,6 +6,7 @@ use App\Entity\UserRole;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Filters;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\NumericFilter;
@@ -26,7 +27,12 @@ class UserRoleCrudController extends AbstractCrudController
         yield TextField::new('label', 'admin.field.label');
         yield IntegerField::new('allocatedHoursPerMonth', 'admin.field.allocated_hours');
         yield IntegerField::new('maxAdvanceBookingDays', 'admin.field.max_advance_booking');
-        yield TextField::new('tarif', 'admin.field.tarif');
+        yield ChoiceField::new('tarif', 'admin.field.tarif')
+            ->setChoices([
+                'A' => 'A',
+                'B' => 'B',
+                'FULL' => 'FULL',
+            ]);
     }
 
     public function configureFilters(Filters $filters): Filters

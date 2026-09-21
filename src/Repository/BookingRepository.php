@@ -26,25 +26,33 @@ class BookingRepository extends ServiceEntityRepository
         parent::__construct($registry, Booking::class);
     }
 
-    public function findNearestBooking(User $user, \DateTimeImmutable $timestamp): ?Booking
-    {
+    public function findNearestBooking(
+        User $user,
+        \DateTimeImmutable $timestamp
+    ): ?Booking {
         return $this->createQueryBuilder('b')
             ->addSelect(
                 'CASE
-                    WHEN :timestamp BETWEEN b.startDate AND b.endDate THEN 0
-                    WHEN ABS(DATE_DIFF(b.startDate, :timestamp)) <= ABS(DATE_DIFF(b.endDate, :timestamp))
-                        THEN ABS(DATE_DIFF(b.startDate, :timestamp))
-                    ELSE ABS(DATE_DIFF(b.endDate, :timestamp))
-                    WHEN status(b.bookingStatus) = :approvedStatus THEN 1
-                    ELSE 2
-                END AS HIDDEN proximity'
+                WHEN b.bookingStatus = :approvedStatus THEN 0
+                ELSE 1
+             END AS HIDDEN statusPriority'
+            )
+            ->addSelect(
+                'CASE
+                WHEN :timestamp BETWEEN b.startDate AND b.endDate THEN 0
+                WHEN ABS(DATE_DIFF(b.startDate, :timestamp))
+                     <= ABS(DATE_DIFF(b.endDate, :timestamp))
+                THEN ABS(DATE_DIFF(b.startDate, :timestamp))
+                ELSE ABS(DATE_DIFF(b.endDate, :timestamp))
+             END AS HIDDEN proximity'
             )
             ->andWhere('b.userBooking = :user')
             ->setParameter('user', $user)
             ->setParameter('timestamp', $timestamp, Types::DATETIME_IMMUTABLE)
-            ->orderBy('proximity', 'ASC')
-            ->addOrderBy('b.startDate', 'ASC')
             ->setParameter('approvedStatus', BookingStatus::APPROVED)
+            ->orderBy('statusPriority', 'ASC')
+            ->addOrderBy('proximity', 'ASC')
+            ->addOrderBy('b.startDate', 'ASC')
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();
