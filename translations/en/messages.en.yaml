@@ -4,8 +4,66 @@ app:
     logo_1: 'SCF logo'
     logo_2: 'Kitokuras logo'
 legal:
-    terms:
-        title: 'Terms and conditions'
+    privacy:
+        title: 'Privacy Policy'
+        organization: 'General Incorporated Association Setouchi Circus Factory (SCF)'
+        subtitle: 'Privacy Policy / Politique de Confidentialité'
+        created_at: 'Created on: August 27, 2026'
+        japanese_version: '1. Japanese Version (Japanese)'
+
+        article_1:
+            title: 'Article 1 (Introduction)'
+            content: >-
+                General Incorporated Association Setouchi Circus Factory
+                (hereinafter referred to as “SCF”) complies with the Act on the
+                Protection of Personal Information and other applicable laws and
+                regulations concerning personal information obtained through the
+                facilities and accommodation booking system it operates
+                (hereinafter referred to as “the System”), and establishes this
+                Privacy Policy (hereinafter referred to as “this Policy”).
+
+        article_2:
+            title: 'Article 2 (Personal Information Collected)'
+            intro: 'SCF collects the following information through the System:'
+            item_1: 'Information provided when registering an account or applying to use the System, including name, address, telephone number, email address, affiliated organization, and similar information'
+            item_2: 'Information required by law when using the KUMA YADO accommodation facility, including occupation, nationality, passport number, and passport copy'
+            item_3: 'Payment information. Credit-card details are securely processed by the payment service provider Stripe and are not stored on SCF servers'
+            item_4: 'System usage history, communication logs, cookie data, and similar information'
+
+        article_3:
+            title: 'Article 3 (Purpose of Use)'
+            intro: 'SCF uses the collected personal information for the following purposes:'
+            item_1: 'To manage accounts, accept bookings, and process payments of usage fees through the System'
+            item_2: 'To communicate regarding facility use, respond to inquiries, and contact users in emergencies'
+            item_3: 'To prepare guest registers as required by the Inns and Hotels Act and respond to administrative authorities'
+            item_4: 'To prevent and address unauthorized acts, including violations of the Terms of Use'
+
+        article_4:
+            title: 'Article 4 (Provision to Third Parties and Joint Use)'
+            intro: >-
+                Except where permitted by law, SCF will not provide personal information
+                to third parties without obtaining the user’s prior consent. The following
+                cases are exceptions.
+            item_1: 'When guest information is shared with Kabushiki Kaisha Yamaichi Mokuzai, the operator of KUMA YADO, for legal compliance, including preparing guest registers, and for facility management purposes'
+            item_2: 'When information necessary for payment processing is provided to the payment service provider Stripe'
+            item_3: 'When data handling is outsourced to external contractors, such as Xserver, that have entered into confidentiality agreements with SCF for purposes including server maintenance and System development'
+
+        article_5:
+            title: 'Article 5 (Secure Management of Personal Information)'
+            content: >-
+                SCF strictly manages collected personal information on servers located
+                in Japan and operated by Xserver. SCF implements necessary and
+                appropriate security measures to prevent leakage, loss, or alteration
+                of personal information.
+
+        article_6:
+            title: 'Article 6 (Disclosure, Correction, and Deletion of Information)'
+            content: >-
+                Users may request disclosure, correction, or deletion of their personal
+                information held by SCF. After verifying the requester’s identity, SCF
+                will respond appropriately and promptly in accordance with applicable laws.
+
+        contact: '【Contact】General Incorporated Association Setouchi Circus Factory Secretariat (info@scf.or.jp)'
 flash:
     email_verified: 'Your email address has been verified.'
     booking_created: 'Your booking has been recorded and is awaiting approval.'

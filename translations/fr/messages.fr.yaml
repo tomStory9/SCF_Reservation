@@ -5,9 +5,68 @@ app:
   logo_2: "Logo Kitokuras"
 
 legal:
-  terms:
-    title: "Conditions générales d’utilisation"
+    privacy:
+        title: 'Politique de confidentialité'
+        organization: 'Association générale Setouchi Circus Factory (SCF)'
+        subtitle: 'Politique de confidentialité / Privacy Policy / Politique de Confidentialité'
+        created_at: 'Date de création : 27 août 2026'
+        japanese_version: '1. Version japonaise (Japanese)'
 
+        article_1:
+            title: 'Article 1 (Introduction)'
+            content: >-
+                L’Association générale Setouchi Circus Factory (ci-après désignée
+                « l’Association ») respecte la loi sur la protection des informations
+                personnelles ainsi que les autres lois et règlements applicables aux
+                informations personnelles obtenues via les installations et le système
+                de réservation d’hébergement qu’elle exploite (ci-après désigné
+                « le Système »), et établit la présente politique de confidentialité
+                (ci-après désignée « la présente Politique »).
+
+        article_2:
+            title: 'Article 2 (Informations personnelles collectées)'
+            intro: 'L’Association collecte les informations suivantes par l’intermédiaire du Système :'
+            item_1: 'Informations fournies lors de la création d’un compte ou d’une demande d’utilisation (nom, adresse, numéro de téléphone, adresse e-mail, organisation d’appartenance, etc.)'
+            item_2: 'Informations fournies conformément à la loi lors de l’utilisation de l’hébergement KUMA YADO (profession, nationalité, numéro de passeport et copie du passeport, etc.)'
+            item_3: 'Informations de paiement (les données de carte bancaire sont traitées par le prestataire de paiement Stripe et ne sont pas conservées sur les serveurs de l’Association)'
+            item_4: 'Historique d’utilisation du Système, journaux de communication, données de cookies, etc.'
+
+        article_3:
+            title: 'Article 3 (Finalités de l’utilisation)'
+            intro: 'L’Association utilise les informations personnelles collectées aux fins suivantes :'
+            item_1: 'Gestion des comptes, réception des réservations et traitement des paiements des frais d’utilisation dans le Système'
+            item_2: 'Communication concernant l’utilisation des installations, réponse aux demandes et contact en cas d’urgence'
+            item_3: 'Établissement du registre des voyageurs conformément à la loi japonaise relative aux activités d’hébergement, et réponses aux demandes des autorités administratives'
+            item_4: 'Prévention et traitement des actes frauduleux, y compris les violations des conditions d’utilisation'
+
+        article_4:
+            title: 'Article 4 (Communication à des tiers et utilisation conjointe)'
+            intro: >-
+                Sauf dans les cas autorisés par la loi, l’Association ne fournit aucune
+                information personnelle à des tiers sans obtenir au préalable le
+                consentement de l’utilisateur. Les cas suivants constituent toutefois
+                des exceptions.
+            item_1: 'Lorsque les informations des voyageurs sont partagées avec Kabushiki Kaisha Yamaichi Mokuzai, l’exploitant de l’hébergement KUMA YADO, afin de respecter les obligations légales, notamment l’établissement du registre des voyageurs, et d’assurer la gestion de l’établissement'
+            item_2: 'Lorsque les informations nécessaires au traitement du paiement sont fournies au prestataire de paiement Stripe'
+            item_3: 'Lorsque le traitement des données est confié à des sous-traitants externes, tels que Xserver, ayant conclu un accord de confidentialité avec l’Association, pour la maintenance des serveurs ou le développement du Système'
+
+        article_5:
+            title: 'Article 5 (Gestion sécurisée des informations personnelles)'
+            content: >-
+                L’Association gère strictement les informations personnelles collectées
+                sur des serveurs situés au Japon et fournis par Xserver. Elle prend les
+                mesures de sécurité nécessaires et appropriées afin d’empêcher toute
+                fuite, perte ou altération de ces informations.
+
+        article_6:
+            title: 'Article 6 (Accès, rectification et suppression des informations)'
+            content: >-
+                L’utilisateur peut demander l’accès, la rectification ou la suppression
+                de ses informations personnelles détenues par l’Association. Après
+                vérification de l’identité du demandeur, l’Association répondra de
+                manière appropriée et rapide, conformément aux lois applicables.
+
+        contact: '【Contact】Secrétariat de l’Association générale Setouchi Circus Factory (info@scf.or.jp)'
 flash:
   email_verified: "Votre adresse email a été vérifiée."
   booking_created: "Votre réservation a bien été enregistrée et est en attente de validation."
