@@ -35,6 +35,8 @@ class BookingRepository extends ServiceEntityRepository
                     WHEN ABS(DATE_DIFF(b.startDate, :timestamp)) <= ABS(DATE_DIFF(b.endDate, :timestamp))
                         THEN ABS(DATE_DIFF(b.startDate, :timestamp))
                     ELSE ABS(DATE_DIFF(b.endDate, :timestamp))
+                    WHEN status(b.bookingStatus) = :approvedStatus THEN 1
+                    ELSE 2
                 END AS HIDDEN proximity'
             )
             ->andWhere('b.userBooking = :user')
@@ -42,6 +44,7 @@ class BookingRepository extends ServiceEntityRepository
             ->setParameter('timestamp', $timestamp, Types::DATETIME_IMMUTABLE)
             ->orderBy('proximity', 'ASC')
             ->addOrderBy('b.startDate', 'ASC')
+            ->setParameter('approvedStatus', BookingStatus::APPROVED)
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();
