@@ -40,7 +40,15 @@ services:
     labels: {}
     healthcheck:
       disable: true
-
+  scheduler:
+    <<: *php
+    command: php bin/console messenger:consume scheduler_default
+    ports: []
+    networks:
+      default:
+    labels: {}
+    healthcheck:
+      disable: true
   database:
     hostname: scf_database
 
