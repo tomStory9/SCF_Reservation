@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Symfony\Component\Console\Messenger\RunCommandMessage;
 use Symfony\Component\Scheduler\Attribute\AsSchedule;
 use Symfony\Component\Scheduler\RecurringMessage;
 use Symfony\Component\Scheduler\Schedule as SymfonySchedule;
@@ -19,11 +20,11 @@ final class Schedule implements ScheduleProviderInterface
     public function getSchedule(): SymfonySchedule
     {
         return new SymfonySchedule()
-            ->with(
+            ->add(
                 RecurringMessage::cron(
                     '0 6 * * *',
-                    new Message\EmailReminderMessage(),
-                    new \DateTimeZone('Europe/Paris'),
+                    new RunCommandMessage('email:reminder'),
+                    new \DateTimeZone('Asia/Tokyo'),
                 ),
             )
             ->stateful($this->cache)
