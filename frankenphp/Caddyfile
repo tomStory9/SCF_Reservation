@@ -25,6 +25,8 @@
 	encode zstd br gzip
 
 	mercure {
+		# Required by recent Mercure: publisher_jwt/subscriber_jwt only work in compatibility mode
+		protocol_version_compatibility 8
 		# Publisher JWT key
 		publisher_jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
 		# Subscriber JWT key
